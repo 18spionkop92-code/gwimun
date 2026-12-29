@@ -392,7 +392,7 @@ const GATES = [
     ['오도전륜대왕', 'cheong', 'cheong baekho jujak hyeon gangrim bari dokking gang fire seal', ['tongue', 'iron']] ] },
 ];
 const RULE = { thorn: '나올 때 피해 1', boil: '세 턴마다 전부 피해 1', frost: '한 턴 늦게 공격', sword: '상대 공격 +1', tongue: '내 부적 혼불 +1', venom: '내 체력이 1씩 감소', saw: '상대 체력 +1', iron: '귀신 넷까지만', wind: '상대 혼불 +1' };
-const TUNE = [[24,0],[27,2],[34,-6],[24,-1],[31,20],[30,-6],[32,9],[40,20],[34,-1],[18,-20],[60,20],[65,20],[68,20],[70,20],[72,20],[63,20],[64,20],[68,20],[18,-9],[31,-4],[45,13],[56,20],[57,20],[61,20],[63,-2],[23,-8],[43,1],[36,-1],[79,20],[64,20]]; // 2관문부터 [체력, 덱 세기]. tune.js 가 자동 대전으로 맞춰 적는다
+const TUNE = [[18,-20],[18,-20],[18,-20],[24,-2],[30,-4],[30,-7],[29,-1],[31,-17],[32,-20],[18,-20],[58,20],[65,20],[68,20],[68,20],[72,20],[63,20],[64,20],[68,20],[18,-9],[31,-4],[45,13],[56,20],[57,20],[61,20],[63,-2],[23,-8],[43,1],[36,-1],[79,20],[64,20]]; // 2관문부터 [체력, 덱 세기]. tune.js 가 자동 대전으로 맞춰 적는다
 const WEAK = 'egg dusk mong totem dokfire geusae egg dusk mong totem sotdae jwi dokka water dokfire geusae dokka water egg dusk'.split(' ');
 const STRONG = 'reaper haetae gang baekho bulga geogu fire reaper cheong hyeon haetae fox duok jujak bulga geogu gangrim dokking imugi fire'.split(' ');
 // 세기가 양수면 싼 카드부터 강한 카드로, 음수면 비싼 카드부터 잡귀로 바꾼다
@@ -406,6 +406,8 @@ GATES.forEach((g, gi) => (g.foes || []).forEach(([n, face, deck, rule], k) => FO
   n, gate: gi, king: k === 2, art: face, han: k === 2 ? '王' : g.han, hue: (gi * 47) % 360,
   hp: (TUNE[FOES.length - 3] || [30, 0])[0], power: (TUNE[FOES.length - 3] || [30, 0])[1], base: deck.split(' ').flatMap(id => [id, id]), rule, text: k === 2 ? '이 지옥을 다스리는 대왕' : `${g.n}의 술사`,
 })));
+const TUNE0 = [[17,-20],[18,-20],[17,-20]]; // 삼도천 셋의 [체력, 덱 세기]. tune.js 가 적는다
+FOES.slice(0, 3).forEach((f, i) => { f.base = f.deck; [f.hp, f.power] = TUNE0[i]; });
 for (const f of FOES) if (f.base) f.deck = tuned(f.base, f.power);
 const rules = G => FOES[G.stage].rule || GATES[FOES[G.stage].gate].rule;
 const has = (G, r) => rules(G).includes(r);
